@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#0d0d0d;
+font-family:'Inter',sans-serif;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+height:90px;
+padding:0 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-family:'Cinzel',serif;
+font-size:32px;
+font-weight:700;
+color:#D4AF37;
+}
+
+.menu{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+.menu a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.3s;
+}
+
+.menu a:hover{
+color:#D4AF37;
+}
+
+/* HERO */
+
+.hero{
+min-height:calc(100vh - 90px);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 7%;
+gap:50px;
+}
+
+.hero-content{
+flex:1;
+}
+
+.tag{
+display:inline-block;
+padding:10px 20px;
+border-radius:30px;
+background:#1b1b1b;
+border:1px solid #D4AF37;
+color:#D4AF37;
+font-size:13px;
+font-weight:600;
+margin-bottom:25px;
+}
+
+.hero-content h1{
+font-family:'Cinzel',serif;
+font-size:72px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.hero-content h1 span{
+color:#D4AF37;
+}
+
+.hero-content p{
+font-size:22px;
+color:#ddd;
+line-height:1.7;
+margin-bottom:35px;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn-primary{
+background:#D4AF37;
+color:black;
+padding:15px 35px;
+border-radius:10px;
+text-decoration:none;
+font-weight:700;
+transition:.3s;
+}
+
+.btn-secondary{
+border:2px solid #D4AF37;
+color:#D4AF37;
+padding:15px 35px;
+border-radius:10px;
+text-decoration:none;
+font-weight:700;
+transition:.3s;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover{
+transform:translateY(-4px);
+}
+
+/* IMAGE */
+
+.hero-image{
+flex:1;
+display:flex;
+justify-content:center;
+}
+
+.hero-image img{
+width:100%;
+max-width:550px;
+border-radius:20px;
+box-shadow:0 0 40px rgba(212,175,55,.35);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding:40px 20px;
+}
+
+.hero-content h1{
+font-size:50px;
+}
+
+.hero-content p{
+font-size:18px;
+}
+
+.buttons{
+justify-content:center;
+}
+
+.menu{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.navbar{
+height:auto;
+padding:20px;
+flex-direction:column;
+gap:20px;
+}
+}

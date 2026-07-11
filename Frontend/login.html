@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PianoVerse Login</title>
+    <link rel="stylesheet" href="authentication.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PianoVerse</div>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="piano.html">Play Piano</a></li>
+            <li><a href="guide.html">Guide</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Signup</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+
+    <div class="note">🎵</div>
+    <div class="note">🎶</div>
+    <div class="note">♫</div>
+    <div class="note">♬</div>
+
+    <div class="container">
+        <h2>Welcome Back</h2>
+        
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        
+        <button onclick="login()">Login</button>
+        <p id="msg"></p>
+        
+        <a href="signup.html">Don't have an account? Create one</a>
+        <br>
+        <a href="forgotpassword.html">Forgot Password?</a>
+    </div>
+
+    <script>
+        async function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const msg = document.getElementById("msg");
+
+            if (!username || !password) {
+                msg.innerHTML = "Please fill all fields";
+                return;
+            }
+
+            try {
+                const response = await fetch("http://localhost:5000/api/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem("token", data.token);
+                    localStorage.setItem("user", JSON.stringify(data.user));
+                    msg.innerHTML = data.message;
+                    setTimeout(() => {
+                        window.location.href = "profile.html";
+                    }, 1000);
+                } else {
+                    msg.innerHTML = data.message;
+                }
+            } catch (err) {
+                console.error(err);
+                msg.innerHTML = "Server Error";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PianoVerse Signup</title>
+    <link rel="stylesheet" href="authentication.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PianoVerse</div>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="piano.html">Play Piano</a></li>
+            <li><a href="guide.html">Guide</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Signup</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+
+    <div class="note">🎵</div>
+    <div class="note">🎶</div>
+    <div class="note">♫</div>
+    <div class="note">♬</div>
+
+    <div class="container">
+        <h2>Create Account</h2>
+        
+        <input type="text" id="username" placeholder="Choose a Username">
+        <input type="email" id="email" placeholder="Email Address">
+        <input type="password" id="password" placeholder="Password">
+        <input type="password" id="confirm" placeholder="Confirm Password">
+        
+        <button onclick="signup()">Create Account</button>
+        <p id="msg"></p>
+        
+        <a href="login.html">Already have an account? Login</a>
+    </div>
+
+    <script>
+        async function signup() {
+            const username = document.getElementById("username").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const confirm = document.getElementById("confirm").value;
+            const msg = document.getElementById("msg");
+
+            if (!username || !email || !password || !confirm) {
+                msg.innerHTML = "Please fill all fields";
+                return;
+            }
+
+            if (password !== confirm) {
+                msg.innerHTML = "Passwords do not match";
+                return;
+            }
+
+            try {
+                const response = await fetch("http://localhost:5000/api/auth/signup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+                msg.innerHTML = data.message;
+
+                if (response.ok) {
+                    setTimeout(() => {
+                        window.location.href = "login.html";
+                    }, 1500);
+                }
+            } catch (error) {
+                msg.innerHTML = "Server Error";
+            }
+        }
+    </script>
+</body>
+</html>

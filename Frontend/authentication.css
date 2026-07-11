@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #07030f, #111, #07030f);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; 
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    height: 90px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #D4AF37;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.menu a:hover {
+    color: #D4AF37;
+}
+
+/* FORM CONTAINER */
+.container {
+    width: 100%;
+    max-width: 450px; 
+    margin: auto;     
+    padding: 40px 30px;
+    background: rgba(20, 20, 20, 0.6);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 5;
+}
+
+h2 {
+    color: white;
+    margin-bottom: 25px;
+    font-size: 28px;
+    text-align: left;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    background: #101010;
+    border: 1px solid #333;
+    border-radius: 14px;
+    color: white;
+    font-size: 15px;
+    transition: .3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #D4AF37;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+    background: #D4AF37;
+    color: #111;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #e6bf4a;
+    transform: translateY(-2px);
+}
+
+/* Links */
+a {
+    display: inline-block;
+    margin-top: 18px;
+    text-decoration: none;
+    color: #D4AF37;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#msg {
+    margin-top: 15px;
+    color: #ff7070;
+    font-size: 14px;
+}
+
+/* Background Music Notes */
+.note {
+    position: absolute;
+    font-size: 40px;
+    color: rgba(212, 175, 55, .05);
+    animation: float 8s linear infinite;
+    user-select: none;
+    z-index: 1;
+}
+
+.note:nth-child(1) { top: 15%; left: 8%; animation-delay: 0s; }
+.note:nth-child(2) { top: 25%; right: 12%; animation-delay: 2s; }
+.note:nth-child(3) { bottom: 18%; left: 15%; animation-delay: 4s; }
+.note:nth-child(4) { bottom: 10%; right: 10%; animation-delay: 6s; }
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+/* Mobile responsive fixes */
+@media(max-width:500px) {
+    .navbar {
+        padding: 0 4%;
+    }
+    .logo {
+        font-size: 26px;
+    }
+    .menu {
+        gap: 12px;
+    }
+    .container {
+        width: 92%;
+        padding: 30px 20px;
+    }
+}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Saved Compositions | PianoVerse</title>
+
+<link rel="stylesheet" href="saved.css">
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+<div class="logo">
+PianoVerse
+</div>
+
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+<li><a href="piano.html">Play Piano</a></li>
+<li><a href="guide.html">Guide</a></li>
+<li><a href="profile.html">Profile</a></li>
+
+</ul>
+
+</nav>
+
+
+
+<div class="page">
+
+
+<div class="heading">
+
+<h1>Saved Compositions</h1>
+
+<p>Your created melodies</p>
+
+</div>
+
+
+
+<div id="songList" class="songs">
+
+</div>
+
+
+</div>
+
+
+<script>
+
+const token = localStorage.getItem("token");
+
+let songs = [];
+let songList = document.getElementById("songList");
+
+// ============================
+// Load Songs From MongoDB
+// ============================
+
+async function loadSongs() {
+
+    if (!token) {
+
+        songList.innerHTML = `
+            <div class="empty">
+                <h2>Please Login</h2>
+                <p>You must login to view your saved songs.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch("http://localhost:5000/api/songs", {
+
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+
+        });
+
+        songs = await response.json();
+
+        renderSongs();
+
+    }
+
+    catch (err) {
+
+        console.error(err);
+
+        songList.innerHTML = `
+            <div class="empty">
+                <h2>Unable to load songs</h2>
+            </div>
+        `;
+
+    }
+
+}
+
+// ============================
+// Render Songs
+// ============================
+
+function renderSongs() {
+
+    songList.innerHTML = "";
+
+    if (songs.length === 0) {
+
+        songList.innerHTML = `
+
+        <div class="empty">
+
+            <h2>No Saved Songs</h2>
+
+            <p>Create your first melody from Piano.</p>
+
+            <button onclick="location.href='piano.html'">
+
+                🎹 Play Piano
+
+            </button>
+
+        </div>
+
+        `;
+
+        return;
+    }
+
+    songs.forEach((song, index) => {
+
+        const noteString = song.notes
+            .map(n => n.note)
+            .join(" - ");
+
+        const date = new Date(song.createdAt)
+            .toLocaleString();
+
+        songList.innerHTML += `
+
+        <div class="song-card">
+
+            <h2>${song.title}</h2>
+
+            <div class="notes">
+
+                ${noteString}
+
+            </div>
+
+            <p>
+
+                📅 ${date}
+
+            </p>
+
+            <div class="buttons">
+
+                <button onclick="playSong(${index})">
+
+                    ▶ Play
+
+                </button>
+
+                <button
+                    class="delete"
+                    onclick="deleteSong('${song._id}')">
+
+                    🗑 Delete
+
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+// ============================
+// Play Song
+// ============================
+
+function playSong(index) {
+
+    localStorage.setItem(
+        "playMelody",
+        JSON.stringify(songs[index].notes)
+    );
+
+    localStorage.setItem(
+        "autoPlay",
+        "true"
+    );
+
+    window.location.href = "piano.html";
+
+}
+
+// ============================
+// Delete Song
+// ============================
+
+async function deleteSong(id) {
+
+    if (!confirm("Delete this composition?"))
+        return;
+
+    try {
+
+        const response = await fetch(
+
+            `http://localhost:5000/api/songs/${id}`,
+
+            {
+
+                method: "DELETE",
+
+                headers: {
+
+                    Authorization: `Bearer ${token}`
+
+                }
+
+            }
+
+        );
+
+        const data = await response.json();
+
+        alert(data.message);
+
+        loadSongs();
+
+    }
+
+    catch (err) {
+
+        console.error(err);
+
+        alert("Unable to delete song.");
+
+    }
+
+}
+
+//============================
+
+loadSongs();
+
+</script>
+
+</body>
+
+</html>

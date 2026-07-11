@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PianoVerse Profile</title>
+
+<link rel="stylesheet" href="profile.css">
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+<div class="logo">
+PianoVerse
+</div>
+
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+<li><a href="guide.html">Guide</a></li>
+<li><a href="piano.html">Play Piano</a></li>
+
+</ul>
+
+</nav>
+
+
+
+
+
+<div class="profile-container">
+
+
+
+<div class="profile-card">
+
+
+
+<div class="avatar">
+
+👤
+
+</div>
+
+
+
+<h2 id="username">
+User
+</h2>
+
+
+
+<p>
+Welcome back! Ready to create beautiful music?
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="dashboard">
+
+
+
+<div class="card" onclick="go('piano.html')">
+<h3>
+Play Piano
+</h3>
+
+<p>
+Start creating melodies
+</p>
+
+</div>
+
+
+
+
+
+
+
+<div class="card" onclick="go('saved.html')">
+
+<h3>
+Saved Compositions
+</h3>
+
+
+<p id="songCount">
+0 Saved Songs
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card" onclick="go('guide.html')">
+
+<h3>
+Piano Guide
+</h3>
+
+
+<p>
+Learn piano basics
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card logout" onclick="logout()">
+
+<h3>
+Logout
+</h3>
+
+
+<p>
+Sign out safely
+</p>
+
+
+</div>
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+const user = JSON.parse(localStorage.getItem("user"));
+const token = localStorage.getItem("token");
+
+if (!user || !token) {
+    window.location.href = "login.html";
+}
+
+document.getElementById("username").innerText = user.username;
+
+async function loadSongCount() {
+
+    try {
+
+        const response = await fetch("http://localhost:5000/api/songs", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch songs");
+        }
+
+        const songs = await response.json();
+
+        document.getElementById("songCount").innerText =
+            songs.length +
+            " Saved Song" +
+            (songs.length === 1 ? "" : "s");
+
+    } catch (err) {
+
+        console.error(err);
+
+        document.getElementById("songCount").innerText =
+            "0 Saved Songs";
+    }
+
+}
+
+loadSongCount();
+
+function go(page) {
+    window.location.href = page;
+}
+
+function logout() {
+
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+
+    window.location.href = "login.html";
+}
+
+</script>
+
+
+
+</body>
+
+</html>
